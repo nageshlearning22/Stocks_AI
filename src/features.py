@@ -42,6 +42,8 @@ def get_RSI(data):
 
     return rsi
 
+
+
 def get_return_lag(data,n):
     rl=data["Daily_Return"].shift(n)
 
@@ -75,3 +77,12 @@ def get_ATR14(data):
     atr14=data["TR"].rolling(window=14).mean()
 
     return atr14
+
+
+def get_future_max_close(data,future_days):
+    reversed_close=data["Close"][::-1]
+    rolling_max_reversed=reversed_close.rolling(window=future_days,min_periods=1).max()
+    future_max=rolling_max_reversed[::-1]
+    future_max=future_max.shift(-1)
+    data["Future_max"]=future_max
+    return data

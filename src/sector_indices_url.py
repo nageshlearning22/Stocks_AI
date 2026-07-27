@@ -38,7 +38,7 @@ def get_sector_indices():
     #print("Total Sectors",sector_links.keys())
     sector_data=[]
     for sector ,url in sector_links.items():
-        print(sector)
+        #print(sector)
         
         df=read_csv_url(url)
         df["Sector_Index"]=sector
